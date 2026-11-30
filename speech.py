@@ -1,23 +1,58 @@
+import os
+import asyncio
 import logging
+import tempfile
+
+import edge_tts
+import pygame
 import pyttsx3
 import speech_recognition as sr
+
 import config
+import threading
 
 recognizer = sr.Recognizer()
+pygame.mixer.init()
+speak_lock = threading.Lock()
 
 
-def speak(text):
-    logging.info(f"Jarvis: {text}")
+# ===== Bolna (speak) =====
+def pick_voice(text):
+    """Devanagari akshar (अ, क...) hain to Hindi awaaz, warna English."""
+    if any("\u0900" <= ch <= "\u097F" for ch in text):
+        return config.VOICE_HINDI
+    return config.VOICE_ENGLISH
+
+
+def speak_offline(text):
+    """Backup: internet na ho to purani pyttsx3 awaaz."""
     try:
-        engine = pyttsx3.init()
+        engine = pyttsx3.init()   # har baar fresh engine (pyttsx3 bug fix)
         engine.say(text)
         engine.runAndWait()
         engine.stop()
         del engine
     except Exception as e:
-        logging.error(f"Voice error: {e}")
+        logging.error(f"Offline voice error: {e}")
 
 
+def speak(text):
+    with speak_lock:
+        logging.info(f"Jarvis: {text}")
+        path = os.path.join(tempfile.gettempdir(), "jarvis_voice.mp3")
+        try:
+            asyncio.run(edge_tts.Communicate(text, pick_voice(text)).save(path))
+            pygame.mixer.music.load(path)
+            pygame.mixer.music.play()
+            while pygame.mixer.music.get_busy():
+                pygame.time.Clock().tick(10)
+            pygame.mixer.music.unload()
+        except Exception as e:
+            logging.error(f"Natural voice failed, using offline voice: {e}")
+            speak_offline(text)
+
+
+# ===== Sunna (listen) =====
 def listen(timeout=5, phrase_limit=None):
     """Mic se sunta hai, text return karta hai. Kuch na mile to None."""
     try:

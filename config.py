@@ -21,6 +21,26 @@ RESPONSES = {
     "playing":        {"en": "Playing {}",                "hi": "{} baja raha hoon"},
     "searching":      {"en": "Searching {} on YouTube",   "hi": "YouTube par {} dhoondh raha hoon"},
     "which_song":     {"en": "Which song should I play?", "hi": "Kaunsa gaana bajaun?"},
+    "ai_busy":        {"en": "My AI brain is busy right now, please try again in a minute",
+                        "hi": "Abhi mera AI dimaag busy hai, ek minute baad try kijiye"},
+    "reminder_set":    {"en": "Okay, I will remind you in {}",
+                         "hi": "Theek hai, {} baad yaad dila dunga"},
+    "reminder_alert":  {"en": "Reminder: {}",
+                         "hi": "Yaad dila raha hoon: {}"},
+    "reminder_unclear": {"en": "After how much time should I remind you?",
+                         "hi": "Kitni der baad yaad dilaun?"},                    
     "not_understood": {"en": "Sorry, I did not understand the command",
                        "hi": "Maaf kijiye, mujhe samajh nahi aaya"},
 }
+# Step 3 wali list se model ka naam yahan daalo
+# Pehla model main hai, baaki backup (agar pehla busy ho)
+GEMINI_MODELS = ["gemini-3.8-flash", "gemini-3.5-flash-lite"]
+
+AI_INSTRUCTIONS = """You are Jarvis, a friendly voice assistant.
+Rules:
+- Reply in 1 to 2 short sentences, because your reply will be spoken aloud.
+- If the user speaks Hinglish, reply in Hinglish using Roman script (not Devanagari).
+- Never use markdown, bullet points, emojis or special symbols."""
+# Natural voices (edge-tts)
+VOICE_HINDI = "hi-IN-SwaraNeural"     # female; male chahiye to "hi-IN-MadhurNeural"
+VOICE_ENGLISH = "en-IN-NeerjaNeural"  # Indian English; male: "en-IN-PrabhatNeural"

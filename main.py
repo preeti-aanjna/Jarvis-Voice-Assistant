@@ -1,76 +1,27 @@
-import speech_recognition as sr
-import webbrowser
-import pyttsx3
-import musiclibrary
-import weather
+import logging
+import config
+from speech import speak, listen
+from commands import process_command
 
-recognizer = sr.Recognizer()
-engine = pyttsx3.init()
-
-
-def speak(text):
-    engine.say(text)
-    engine.runAndWait()
+logging.basicConfig(level=logging.INFO,
+                    format="%(asctime)s - %(levelname)s - %(message)s")
 
 
-def processCommand(c):
-    print("Processing:", c)
+def main():
+    speak("Initializing Jarvis")
+    while True:
+        logging.info("Waiting for wake word...")
+        word = listen(timeout=5, phrase_limit=3)
 
-    if "google" in c.lower():
-        speak("Opening Google")
-        webbrowser.open("https://google.com")
-
-    elif "youtube" in c.lower():
-        speak("Opening YouTube")
-        webbrowser.open("https://youtube.com")
-
-    elif "linkedin" in c.lower():
-        speak("Opening LinkedIn")
-        webbrowser.open("https://linkedin.com")
-
-    elif "weather" in c.lower() or "vedar" in c.lower() or "mausam" in c.lower():
-        result = weather.getWeather("Indore")
-        speak(result)
-
-    else:
-        speak("Sorry, I did not understand the command")
+        if word and config.WAKE_WORD in word:
+            speak("Yes, how can I help you?")
+            command = listen(timeout=6)
+            if command:
+                process_command(command)
+            else:
+                speak("I didn't hear anything")
 
 
 if __name__ == "__main__":
-
-    speak("Initializing Jarvis")
-
-    while True:
-        try:
-            with sr.Microphone() as source:
-                print("Waiting for wake word...")
-                audio = recognizer.listen(
-                    source,
-                    timeout=5,
-                    phrase_time_limit=3
-                )
-
-            word = recognizer.recognize_google(audio)
-            print("You said:", word)
-
-            if word.lower() == "jarvis":
-
-                speak("Yes, how can I help you?")
-
-                with sr.Microphone() as source:
-                    print("Listening for command...")
-                    audio = recognizer.listen(source)
-
-                command = recognizer.recognize_google(audio)
-                print("Command:", command)
-
-                processCommand(command)
-
-        except sr.WaitTimeoutError:
-            continue
-
-        except sr.UnknownValueError:
-            print("Could not understand audio")
-
-        except Exception as e:
-            print("Error:", e)
+    main()
+    

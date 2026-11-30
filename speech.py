@@ -2,6 +2,7 @@ import os
 import asyncio
 import logging
 import tempfile
+import threading
 
 import edge_tts
 import pygame
@@ -9,11 +10,10 @@ import pyttsx3
 import speech_recognition as sr
 
 import config
-import threading
 
 recognizer = sr.Recognizer()
 pygame.mixer.init()
-speak_lock = threading.Lock()
+speak_lock = threading.Lock()   # ek baar mein sirf ek awaaz
 
 
 # ===== Bolna (speak) =====
@@ -27,7 +27,7 @@ def pick_voice(text):
 def speak_offline(text):
     """Backup: internet na ho to purani pyttsx3 awaaz."""
     try:
-        engine = pyttsx3.init()   # har baar fresh engine (pyttsx3 bug fix)
+        engine = pyttsx3.init()
         engine.say(text)
         engine.runAndWait()
         engine.stop()
@@ -46,10 +46,16 @@ def speak(text):
             pygame.mixer.music.play()
             while pygame.mixer.music.get_busy():
                 pygame.time.Clock().tick(10)
-            pygame.mixer.music.unload()
+            pygame.mixer.music.unload()   # file chhod do taaki agli baar overwrite ho sake
         except Exception as e:
             logging.error(f"Natural voice failed, using offline voice: {e}")
             speak_offline(text)
+
+
+def reply(key, lang, *args):
+    """config.RESPONSES se sahi bhasha ka jawab bolta hai."""
+    text = config.RESPONSES[key][lang].format(*args)
+    speak(text)
 
 
 # ===== Sunna (listen) =====

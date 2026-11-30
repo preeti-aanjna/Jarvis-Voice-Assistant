@@ -13,7 +13,7 @@ WEATHER_KEYWORDS = ["weather", "vedar", "mausam"]
 
 # Ye shabd aaye to samjho user Hindi mein bol raha hai
 HINDI_WORDS = ["kholo", "batao", "bajao", "chalao", "karo", "kya", "hai",
-               "mausam", "gaana", "gana", "mujhe", "zara"]
+               "mausam", "gaana", "gana", "badhao", "ghatao", "kam", "lo", "kitni", "kitne", "baje", "samay" "mujhe", "zara"]
 
 # Jarvis ke jawab dono bhashaon mein
 RESPONSES = {
@@ -28,7 +28,18 @@ RESPONSES = {
     "reminder_alert":  {"en": "Reminder: {}",
                          "hi": "Yaad dila raha hoon: {}"},
     "reminder_unclear": {"en": "After how much time should I remind you?",
-                         "hi": "Kitni der baad yaad dilaun?"},                    
+                         "hi": "Kitni der baad yaad dilaun?"},
+        "app_failed":  {"en": "Sorry, I could not open {}", "hi": "Maaf kijiye, {} nahi khul paya"},
+    "volume_up":   {"en": "Volume increased",            "hi": "Awaaz badha di"},
+    "volume_down": {"en": "Volume decreased",            "hi": "Awaaz kam kar di"},
+    "volume_mute": {"en": "Muted",                       "hi": "Awaaz band kar di"},
+    "screenshot":  {"en": "Screenshot saved",            "hi": "Screenshot le liya"},
+    "battery":     {"en": "Battery is at {} percent{}",  "hi": "Battery {} percent hai{}"},
+    "charging":    {"en": ", and charging",              "hi": ", aur charge ho rahi hai"},
+    "no_battery":  {"en": "I could not find a battery on this computer",
+                    "hi": "Is computer mein battery nahi mili"},
+    "time":        {"en": "It is {}",                    "hi": "Abhi {} baj rahe hain"},
+    "locking":     {"en": "Locking your computer",       "hi": "Computer lock kar raha hoon"},                                         
     "not_understood": {"en": "Sorry, I did not understand the command",
                        "hi": "Maaf kijiye, mujhe samajh nahi aaya"},
 }
@@ -44,3 +55,12 @@ Rules:
 # Natural voices (edge-tts)
 VOICE_HINDI = "hi-IN-SwaraNeural"     # female; male chahiye to "hi-IN-MadhurNeural"
 VOICE_ENGLISH = "en-IN-NeerjaNeural"  # Indian English; male: "en-IN-PrabhatNeural"
+# Bolne wala naam : Windows command
+APPS = {
+    "notepad": "notepad",
+    "calculator": "calc",
+    "paint": "mspaint",
+    "command prompt": "cmd",
+    "file explorer": "explorer",
+    "vs code": "code",
+}

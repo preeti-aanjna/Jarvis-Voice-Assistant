@@ -7,19 +7,15 @@ import urllib.parse
 import config
 import weather
 import musiclibrary
-from speech import speak
+from speech import speak, reply
 from brain import ask_ai
+from system_commands import SYSTEM_HANDLERS
 
 
-# ===== 2. Language helpers =====
+# ===== 2. Language helper =====
 def detect_language(command):
     words = command.split()
     return "hi" if any(w in config.HINDI_WORDS for w in words) else "en"
-
-
-def reply(key, lang, *args):
-    text = config.RESPONSES[key][lang].format(*args)
-    speak(text)
 
 
 # ===== 3. Handlers =====
@@ -111,7 +107,9 @@ def tell_weather(command, lang):
 
 
 # ===== 4. Handler list (order matter karta hai) =====
-HANDLERS = [set_reminder, play_music, open_website, tell_weather]
+# Reminder sabse pehle, phir system commands (taaki "notepad chalao"
+# music na samjha jaaye), phir baaki
+HANDLERS = [set_reminder, *SYSTEM_HANDLERS, play_music, open_website, tell_weather]
 
 
 # ===== 5. Main function =====

@@ -28,16 +28,17 @@ def conversation():
         command = listen(timeout=config.FOLLOW_UP_SECONDS)
 
 
-def main():
+def run_assistant():
+    """Jarvis ka main loop. Terminal (main.py) aur GUI (gui.py) dono yahi chalate hain."""
     speak("Initializing Jarvis")
     load_pending_reminders()   # purane reminders database se wapas
     while True:
         logging.info("Waiting for wake word...")
-        word = listen(timeout=5, phrase_limit=3)
+        word = listen(timeout=5, phrase_limit=3, wake=True)
 
         if word and config.WAKE_WORD in word:
             conversation()
 
 
 if __name__ == "__main__":
-    main()
+    run_assistant()

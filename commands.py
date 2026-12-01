@@ -9,6 +9,7 @@ import config
 import weather
 import musiclibrary
 import database as db
+import events
 from speech import speak, reply, ask
 from brain import ask_ai
 from system_commands import SYSTEM_HANDLERS
@@ -199,6 +200,7 @@ HANDLERS = [set_reminder, manage_todo, *SYSTEM_HANDLERS,
 
 # ===== 5. Main function =====
 def process_command(command):
+    events.set_state("thinking")
     lang = detect_language(command)
     for handler in HANDLERS:
         if handler(command, lang):

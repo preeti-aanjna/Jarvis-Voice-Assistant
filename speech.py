@@ -10,6 +10,7 @@ import pyttsx3
 import speech_recognition as sr
 
 import config
+import events
 
 recognizer = sr.Recognizer()
 pygame.mixer.init()
@@ -39,6 +40,10 @@ def speak_offline(text):
 def speak(text):
     with speak_lock:
         logging.info(f"Jarvis: {text}")
+        previous_state = events.current_state
+        events.set_state("speaking")
+        events.emit("jarvis", text)
+
         path = os.path.join(tempfile.gettempdir(), "jarvis_voice.mp3")
         try:
             asyncio.run(edge_tts.Communicate(text, pick_voice(text)).save(path))
@@ -50,6 +55,8 @@ def speak(text):
         except Exception as e:
             logging.error(f"Natural voice failed, using offline voice: {e}")
             speak_offline(text)
+        finally:
+            events.set_state(previous_state)
 
 
 def reply(key, lang, *args):
@@ -59,8 +66,10 @@ def reply(key, lang, *args):
 
 
 # ===== Sunna (listen) =====
-def listen(timeout=5, phrase_limit=None):
-    """Mic se sunta hai, text return karta hai. Kuch na mile to None."""
+def listen(timeout=5, phrase_limit=None, wake=False):
+    """Mic se sunta hai, text return karta hai. Kuch na mile to None.
+    wake=True matlab sirf wake word ka wait (GUI mein neela circle)."""
+    events.set_state("waiting" if wake else "listening")
     try:
         with sr.Microphone() as source:
             recognizer.adjust_for_ambient_noise(source, duration=0.3)
@@ -68,6 +77,8 @@ def listen(timeout=5, phrase_limit=None):
                                       phrase_time_limit=phrase_limit)
         text = recognizer.recognize_google(audio, language=config.LANGUAGE)
         logging.info(f"Heard: {text}")
+        if not wake:
+            events.emit("user", text)
         return text.lower()
     except (sr.WaitTimeoutError, sr.UnknownValueError):
         return None

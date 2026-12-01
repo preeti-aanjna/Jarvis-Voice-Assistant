@@ -19,7 +19,7 @@ speak_lock = threading.Lock()   # ek baar mein sirf ek awaaz
 # ===== Bolna (speak) =====
 def pick_voice(text):
     """Devanagari akshar (अ, क...) hain to Hindi awaaz, warna English."""
-    if any("\u0900" <= ch <= "\u097F" for ch in text):
+    if any("ऀ" <= ch <= "ॿ" for ch in text):
         return config.VOICE_HINDI
     return config.VOICE_ENGLISH
 
@@ -74,3 +74,10 @@ def listen(timeout=5, phrase_limit=None):
     except sr.RequestError as e:
         logging.error(f"Internet/Google error: {e}")
         return None
+
+
+def ask(key, lang, *args):
+    """Sawaal puchho aur turant jawab suno (bina wake word ke)."""
+    reply(key, lang, *args)
+    logging.info("Waiting for answer...")
+    return listen(timeout=6)

@@ -13,7 +13,9 @@ WEATHER_KEYWORDS = ["weather", "vedar", "mausam"]
 
 # Ye shabd aaye to samjho user Hindi mein bol raha hai
 HINDI_WORDS = ["kholo", "batao", "bajao", "chalao", "karo", "kya", "hai",
-               "mausam", "gaana", "gana", "badhao", "ghatao", "kam", "lo", "kitni", "kitne", "baje", "samay" "mujhe", "zara"]
+               "mausam", "gaana", "gana", "badhao", "ghatao", "kam", 
+               "lo", "meri", "mein", "daalo", "dalo", "hatao", "dikhao",
+                 "sunao", "saaf" "kitni", "kitne", "baje", "samay" "mujhe", "zara"]
 
 # Jarvis ke jawab dono bhashaon mein
 RESPONSES = {
@@ -39,7 +41,17 @@ RESPONSES = {
     "no_battery":  {"en": "I could not find a battery on this computer",
                     "hi": "Is computer mein battery nahi mili"},
     "time":        {"en": "It is {}",                    "hi": "Abhi {} baj rahe hain"},
-    "locking":     {"en": "Locking your computer",       "hi": "Computer lock kar raha hoon"},                                         
+    "locking":     {"en": "Locking your computer",       "hi": "Computer lock kar raha hoon"},
+        "reminder_missed": {"en": "While I was off, you missed a reminder: {}",
+                        "hi": "Jab main band tha, tab ka reminder: {}"},
+    "todo_added":      {"en": "Added {} to your list",       "hi": "{} aapki list mein daal diya"},
+    "todo_removed":    {"en": "Removed {} from your list",   "hi": "{} list se hata diya"},
+    "todo_not_found":  {"en": "I could not find {} in your list", "hi": "List mein {} nahi mila"},
+    "todo_empty":      {"en": "Your list is empty",          "hi": "Aapki list khaali hai"},
+    "todo_list":       {"en": "You have {} items: {}",       "hi": "Aapki list mein {} cheezein hain: {}"},
+    "todo_cleared":    {"en": "Your list is cleared",        "hi": "List saaf kar di"},
+        "goodbye": {"en": "Okay, call me when you need me", "hi": "Theek hai, zaroorat ho to bulana"},
+    "todo_unclear":    {"en": "What should I add or remove?", "hi": "Kya add ya remove karun?"},                                         
     "not_understood": {"en": "Sorry, I did not understand the command",
                        "hi": "Maaf kijiye, mujhe samajh nahi aaya"},
 }
@@ -64,3 +76,5 @@ APPS = {
     "file explorer": "explorer",
     "vs code": "code",
 }
+FOLLOW_UP_SECONDS = 8   # command ke baad kitni der aur sune
+STOP_WORDS = ["bas", "stop", "thanks", "thank", "shukriya", "bye"]
